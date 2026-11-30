@@ -6,7 +6,7 @@ macOS setup: Neovim, tmux, zsh + Oh My Posh, Ghostty, and Terminal.app.
 
 ```sh
 xcode-select --install          # git + compilers (skip if already installed)
-git clone <this-repo-url> ~/dotfiles
+git clone https://github.com/WasathTheekshana/dotfiles ~/dotfiles
 ~/dotfiles/install.sh
 ```
 
