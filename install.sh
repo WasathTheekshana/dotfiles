@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# Set up this Mac from the dotfiles repo. Safe to run more than once.
+set -euo pipefail
+
+DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+BACKUP="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
+
+info() { printf '\033[1;34m==>\033[0m %s\n' "$*"; }
+
+# link <source in repo> <target in $HOME>
+link() {
+  local src="$DOTFILES/$1" dst="$2"
+  mkdir -p "$(dirname "$dst")"
+  if [ -L "$dst" ] && [ "$(readlink "$dst")" = "$src" ]; then
+    return # already linked
+  fi
+  if [ -e "$dst" ] || [ -L "$dst" ]; then
+    mkdir -p "$BACKUP"
+    mv "$dst" "$BACKUP/"
+    info "Backed up existing $dst -> $BACKUP/"
+  fi
+  ln -s "$src" "$dst"
+  info "Linked $dst -> $src"
+}
+
+# 1. Homebrew
+if ! command -v brew >/dev/null 2>&1; then
+  info "Installing Homebrew"
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+fi
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+# 2. Packages, apps, fonts
+info "Installing Brewfile packages"
+brew bundle --file="$DOTFILES/Brewfile"
+
+# 3. Global npm packages (TypeScript 5: v7+ has no tsserver.js for typescript-tools)
+info "Installing global npm packages"
+npm install -g typescript@5
+
+# 4. Symlinks
+info "Linking config files"
+link nvim                    "$HOME/.config/nvim"
+link tmux/tmux.conf          "$HOME/.config/tmux/tmux.conf"
+link zsh/.zshrc              "$HOME/.zshrc"
+link ohmyposh/theme.omp.json "$HOME/.config/ohmyposh/theme.omp.json"
+link ghostty/config.ghostty  "$HOME/Library/Application Support/com.mitchellh.ghostty/config.ghostty"
+
+# 5. tmux plugins
+if [ ! -d "$HOME/.config/tmux/plugins/tpm" ]; then
+  info "Installing TPM"
+  git clone --depth 1 https://github.com/tmux-plugins/tpm "$HOME/.config/tmux/plugins/tpm"
+fi
+info "Installing tmux plugins"
+"$HOME/.config/tmux/plugins/tpm/bin/install_plugins" >/dev/null
+
+# 6. Neovim plugins (restores exact versions from lazy-lock.json)
+info "Installing Neovim plugins"
+nvim --headless "+Lazy! restore" +qa
+
+# 7. macOS settings (Terminal profile, Ctrl+Space shortcut)
+"$DOTFILES/macos.sh"
+
+info "Done! Open a new terminal window (or run: exec zsh)."
+info "In Neovim, run :Copilot auth once to sign in to GitHub Copilot."
