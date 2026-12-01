@@ -31,6 +31,11 @@ fi
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
 # 2. Packages, apps, fonts
+if [ ! -d "/Applications/Visual Studio Code.app" ]; then
+  info "Installing VS Code"
+  brew install --cask visual-studio-code
+fi
+export PATH="$PATH:/Applications/Visual Studio Code.app/Contents/Resources/app/bin"
 info "Installing Brewfile packages"
 brew bundle --file="$DOTFILES/Brewfile"
 
@@ -45,6 +50,8 @@ link tmux/tmux.conf          "$HOME/.config/tmux/tmux.conf"
 link zsh/.zshrc              "$HOME/.zshrc"
 link ohmyposh/theme.omp.json "$HOME/.config/ohmyposh/theme.omp.json"
 link ghostty/config.ghostty  "$HOME/Library/Application Support/com.mitchellh.ghostty/config.ghostty"
+link vscode/settings.json    "$HOME/Library/Application Support/Code/User/settings.json"
+link vscode/keybindings.json "$HOME/Library/Application Support/Code/User/keybindings.json"
 
 # 5. tmux plugins
 if [ ! -d "$HOME/.config/tmux/plugins/tpm" ]; then

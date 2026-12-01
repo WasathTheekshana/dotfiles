@@ -30,6 +30,8 @@ Then open a new terminal window, and run `:Copilot auth` once inside Neovim.
 | `zsh/.zshrc`               | `~/.zshrc`                                                       |
 | `ohmyposh/theme.omp.json`  | `~/.config/ohmyposh/theme.omp.json`                              |
 | `ghostty/config.ghostty`   | `~/Library/Application Support/com.mitchellh.ghostty/config.ghostty` |
+| `vscode/settings.json`     | `~/Library/Application Support/Code/User/settings.json`          |
+| `vscode/keybindings.json`  | `~/Library/Application Support/Code/User/keybindings.json`       |
 | `terminal/Clear Dark.terminal` | Imported into Terminal.app by `macos.sh` (not a symlink)    |
 
 Because the configs are symlinks, editing `~/.config/nvim/...` edits the repo
@@ -48,6 +50,13 @@ After changing Terminal.app settings (font, opacity, blur), re-export the profil
 ```sh
 defaults export com.apple.Terminal - | python3 -c 'import plistlib,sys; d=plistlib.load(sys.stdin.buffer); p=d["Window Settings"]["Clear Dark"]; p["name"]="Clear Dark"; p["type"]="Window Settings"; plistlib.dump(p, open("terminal/Clear Dark.terminal","wb"))'
 ```
+
+## VS Code
+
+VS Code runs the real Neovim config through the **vscode-neovim** extension.
+Inside VS Code only `mini.nvim` (text objects, surround) loads; VS Code provides
+the UI, LSP, completion and git. Leader keymaps are remapped to VS Code actions
+in `nvim/lua/config/vscode.lua`.
 
 ## Key bindings cheat sheet
 

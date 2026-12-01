@@ -19,3 +19,18 @@ brew "kubernetes-cli"
 cask "ghostty"
 cask "font-jetbrains-mono-nerd-font"
 cask "claude-code"
+# VS Code itself is installed by install.sh if missing (avoids clashing with a manual install)
+
+# VS Code extensions (Neovim-like setup; Copilot is built into VS Code)
+vscode "asvetliakov.vscode-neovim"
+vscode "catppuccin.catppuccin-vsc"
+vscode "catppuccin.catppuccin-vsc-icons"
+vscode "vspacecode.whichkey"
+vscode "golang.go"
+vscode "sumneko.lua"
+vscode "johnnymorganz.stylua"
+vscode "esbenp.prettier-vscode"
+vscode "davidanson.vscode-markdownlint"
+vscode "gruntfuggly.todo-tree"
+vscode "usernamehw.errorlens"
+vscode "leonardssh.vscord"

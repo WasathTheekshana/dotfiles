@@ -16,6 +16,17 @@ require('lazy').setup({
   { import = 'plugins' },
 }, {
   rocks = { enabled = false }, -- no plugin needs luarocks
+  performance = {
+    -- keep VS Code's runtime path (provides the `vscode` Lua module)
+    rtp = { reset = not vim.g.vscode },
+  },
+  defaults = {
+    -- Inside VS Code (vscode-neovim) only load plugins marked `vscode = true`;
+    -- VS Code provides the UI, LSP, completion, git, file tree, etc.
+    cond = function(plugin)
+      return not vim.g.vscode or plugin.vscode == true
+    end,
+  },
   ui = {
     icons = vim.g.have_nerd_font and {} or {
       cmd = '⌘',

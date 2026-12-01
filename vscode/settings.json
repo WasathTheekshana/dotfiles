@@ -1,0 +1,122 @@
+{
+  // ---------------------------------------------------------------------------
+  // Neovim inside VS Code (runs ~/.config/nvim/init.lua with vim.g.vscode = true)
+  // ---------------------------------------------------------------------------
+  "vscode-neovim.neovimExecutablePaths.darwin": "/opt/homebrew/bin/nvim",
+  "vscode-neovim.compositeKeys": {
+    "jk": { "command": "vscode-neovim.escape" }
+  },
+  "extensions.experimental.affinity": { "asvetliakov.vscode-neovim": 1 },
+
+  // Let these keys reach Neovim instead of VS Code
+  "vscode-neovim.ctrlKeysForNormalMode": [
+    "a", "b", "d", "e", "f", "h", "i", "j", "k", "l", "o", "r", "t", "u", "v", "w", "x", "y", "z", "/", "]"
+  ],
+
+  // ---------------------------------------------------------------------------
+  // Look (catppuccin + Nerd Font, same as Neovim)
+  // ---------------------------------------------------------------------------
+  "workbench.colorTheme": "Catppuccin Mocha",
+  "workbench.iconTheme": "catppuccin-mocha",
+  "catppuccin.italicComments": true,
+  "editor.fontFamily": "'JetBrainsMono Nerd Font Mono', Menlo, monospace",
+  "editor.fontSize": 13,
+  "editor.fontLigatures": true,
+  "terminal.integrated.fontFamily": "'JetBrainsMono Nerd Font Mono'",
+  "terminal.integrated.fontSize": 13,
+  "workbench.startupEditor": "none",
+  "workbench.tips.enabled": false,
+  "workbench.sideBar.location": "right", // <leader><tab> opened neo-tree on the right
+  "window.commandCenter": true,
+
+  // ---------------------------------------------------------------------------
+  // Editor (mirrors lua/config/options.lua)
+  // ---------------------------------------------------------------------------
+  "editor.lineNumbers": "relative",          // number + relativenumber
+  "editor.cursorSurroundingLines": 15,       // scrolloff = 15
+  "editor.renderLineHighlight": "all",       // cursorline
+  "editor.renderWhitespace": "trailing",     // listchars trail
+  "editor.tabSize": 2,                       // tabstop / shiftwidth = 2
+  "editor.detectIndentation": true,          // vim-sleuth
+  "editor.wordWrap": "off",
+  "editor.minimap.enabled": false,
+  "editor.glyphMargin": true,                // signcolumn = yes
+  "editor.guides.indentation": true,         // indent-blankline
+  "editor.guides.bracketPairs": "active",
+  "editor.bracketPairColorization.enabled": true,
+  "editor.linkedEditing": true,              // nvim-ts-autotag (rename paired tags)
+  "editor.autoClosingBrackets": "always",    // nvim-autopairs
+  "editor.stickyScroll.enabled": false,
+  "editor.smoothScrolling": false,
+  "editor.cursorBlinking": "solid",
+  "editor.inlayHints.enabled": "on",
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+
+  // Completion (nvim-cmp feel: first item preselected, Tab/C-n/C-p to move)
+  "editor.suggestSelection": "first",
+  "editor.acceptSuggestionOnEnter": "on",
+  "editor.snippetSuggestions": "inline",
+  "editor.inlineSuggest.enabled": true,      // Copilot ghost text
+
+  // Search (Telescope)
+  "search.seedWithNearestWord": true,
+  "search.exclude": { "**/node_modules": true, "**/.git": true },
+  "files.exclude": { "**/.DS_Store": true },
+  "explorer.compactFolders": false,
+  "explorer.confirmDragAndDrop": false,
+
+  // ---------------------------------------------------------------------------
+  // Formatting on save (conform.nvim)
+  // ---------------------------------------------------------------------------
+  "editor.formatOnSave": true,
+  "[lua]": { "editor.defaultFormatter": "JohnnyMorganz.stylua" },
+  "[javascript]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[javascriptreact]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[typescript]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[typescriptreact]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[json]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[jsonc]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[markdown]": { "editor.defaultFormatter": "DavidAnson.vscode-markdownlint" },
+  "[c]": { "editor.formatOnSave": false },
+  "[cpp]": { "editor.formatOnSave": false },
+
+  // ---------------------------------------------------------------------------
+  // Languages
+  // ---------------------------------------------------------------------------
+  "go.formatTool": "gofumpt",                // gopls gofumpt = true
+  "gopls": {
+    "formatting.gofumpt": true,
+    "ui.semanticTokens": false,
+    "ui.completion.usePlaceholders": true,
+    "ui.diagnostic.staticcheck": true,
+    "ui.diagnostic.analyses": {
+      "fieldalignment": true, "nilness": true, "unusedparams": true, "unusedwrite": true, "useany": true
+    },
+    "build.directoryFilters": ["-.git", "-.vscode", "-.idea", "-.vscode-test", "-node_modules"]
+  },
+  "Lua.completion.callSnippet": "Replace",
+  "typescript.inlayHints.parameterNames.enabled": "all",
+  "typescript.inlayHints.variableTypes.enabled": true,
+  "typescript.inlayHints.functionLikeReturnTypes.enabled": true,
+  "typescript.inlayHints.propertyDeclarationTypes.enabled": true,
+  "typescript.inlayHints.enumMemberValues.enabled": true,
+
+  // Copilot: same file types disabled as in copilot.lua
+  "github.copilot.enable": {
+    "*": true, "yaml": false, "markdown": false, "plaintext": false, "scminput": false
+  },
+
+  // ---------------------------------------------------------------------------
+  // Extras (todo-comments, which-key, errors inline, git)
+  // ---------------------------------------------------------------------------
+  "todo-tree.general.tags": ["TODO", "FIXME", "FIX", "BUG", "HACK", "WARN", "PERF", "NOTE", "TEST"],
+  "todo-tree.highlights.useColourScheme": true,
+  "errorLens.enabledDiagnosticLevels": ["error", "warning"],
+  "whichkey.sortOrder": "alphabetically",
+  "git.autofetch": true,
+  "git.confirmSync": false,
+  "diffEditor.renderSideBySide": true,
+  "terminal.integrated.defaultProfile.osx": "zsh",
+  "telemetry.telemetryLevel": "off"
+}

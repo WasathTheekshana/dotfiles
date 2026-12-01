@@ -1,0 +1,61 @@
+// Keys outside the text editor, matched to the Neovim config.
+// Editor keymaps live in ~/.config/nvim/lua/config/vscode.lua.
+[
+  // --- Ctrl+h/j/k/l between editor, explorer, terminal, panels (vim-tmux-navigator)
+  { "key": "ctrl+h", "command": "workbench.action.navigateLeft", "when": "!editorTextFocus" },
+  { "key": "ctrl+j", "command": "workbench.action.navigateDown", "when": "!editorTextFocus" },
+  { "key": "ctrl+k", "command": "workbench.action.navigateUp", "when": "!editorTextFocus" },
+  { "key": "ctrl+l", "command": "workbench.action.navigateRight", "when": "!editorTextFocus" },
+  { "key": "ctrl+h", "command": "workbench.action.navigateLeft", "when": "terminalFocus" },
+  { "key": "ctrl+j", "command": "workbench.action.navigateDown", "when": "terminalFocus" },
+  { "key": "ctrl+k", "command": "workbench.action.navigateUp", "when": "terminalFocus" },
+  { "key": "ctrl+l", "command": "workbench.action.navigateRight", "when": "terminalFocus" },
+
+  // --- File explorer with vim keys (neo-tree feel)
+  { "key": "j", "command": "list.focusDown", "when": "explorerViewletFocus && !inputFocus" },
+  { "key": "k", "command": "list.focusUp", "when": "explorerViewletFocus && !inputFocus" },
+  { "key": "l", "command": "list.select", "when": "explorerViewletFocus && !inputFocus" },
+  { "key": "h", "command": "list.collapse", "when": "explorerViewletFocus && !inputFocus" },
+  { "key": "a", "command": "explorer.newFile", "when": "explorerViewletFocus && !inputFocus" },
+  { "key": "shift+a", "command": "explorer.newFolder", "when": "explorerViewletFocus && !inputFocus" },
+  { "key": "r", "command": "renameFile", "when": "explorerViewletFocus && !inputFocus" },
+  { "key": "d", "command": "deleteFile", "when": "explorerViewletFocus && !inputFocus" },
+  { "key": "y", "command": "filesExplorer.copy", "when": "explorerViewletFocus && !inputFocus" },
+  { "key": "x", "command": "filesExplorer.cut", "when": "explorerViewletFocus && !inputFocus" },
+  { "key": "p", "command": "filesExplorer.paste", "when": "explorerViewletFocus && !inputFocus" },
+  { "key": "q", "command": "workbench.action.toggleSidebarVisibility", "when": "explorerViewletFocus && !inputFocus" },
+  { "key": "space space", "command": "workbench.action.showAllEditors", "when": "explorerViewletFocus && !inputFocus" },
+  { "key": "space tab", "command": "workbench.action.toggleSidebarVisibility", "when": "sideBarFocus && !inputFocus" },
+
+  // --- Completion menu (nvim-cmp mappings)
+  { "key": "tab", "command": "selectNextSuggestion", "when": "suggestWidgetVisible && textInputFocus" },
+  { "key": "shift+tab", "command": "selectPrevSuggestion", "when": "suggestWidgetVisible && textInputFocus" },
+  { "key": "ctrl+n", "command": "selectNextSuggestion", "when": "suggestWidgetVisible && textInputFocus" },
+  { "key": "ctrl+p", "command": "selectPrevSuggestion", "when": "suggestWidgetVisible && textInputFocus" },
+  { "key": "ctrl+y", "command": "acceptSelectedSuggestion", "when": "suggestWidgetVisible && textInputFocus" },
+  { "key": "ctrl+b", "command": "editor.action.scrollUpHover", "when": "suggestWidgetVisible && textInputFocus" },
+  { "key": "ctrl+f", "command": "editor.action.scrollDownHover", "when": "suggestWidgetVisible && textInputFocus" },
+  { "key": "ctrl+space", "command": "editor.action.triggerSuggest", "when": "editorTextFocus && neovim.mode == insert" },
+
+  // --- Copilot (same keys as copilot.lua)
+  { "key": "alt+enter", "command": "editor.action.inlineSuggest.commit", "when": "inlineSuggestionVisible" },
+  { "key": "alt+shift+tab", "command": "editor.action.inlineSuggest.acceptNextWord", "when": "inlineSuggestionVisible" },
+  { "key": "ctrl+enter", "command": "editor.action.inlineSuggest.acceptNextLine", "when": "inlineSuggestionVisible" },
+  { "key": "alt+]", "command": "editor.action.inlineSuggest.showNext", "when": "inlineSuggestionVisible" },
+  { "key": "alt+[", "command": "editor.action.inlineSuggest.showPrevious", "when": "inlineSuggestionVisible" },
+  { "key": "ctrl+]", "command": "editor.action.inlineSuggest.hide", "when": "inlineSuggestionVisible" },
+
+  // --- Cycle editor tabs with Alt+Shift+h/l (same keys as tmux window cycling)
+  { "key": "alt+shift+h", "command": "workbench.action.previousEditor" },
+  { "key": "alt+shift+l", "command": "workbench.action.nextEditor" },
+
+  // --- Debugging (nvim-dap keys: F5 continue, F1 into, F2 over, F3 out, F7 UI)
+  { "key": "f5", "command": "workbench.action.debug.continue", "when": "inDebugMode" },
+  { "key": "f1", "command": "workbench.action.debug.stepInto", "when": "inDebugMode" },
+  { "key": "f2", "command": "workbench.action.debug.stepOver", "when": "inDebugMode" },
+  { "key": "f3", "command": "workbench.action.debug.stepOut", "when": "inDebugMode" },
+  { "key": "f7", "command": "workbench.view.debug" },
+
+  // --- Space in the sidebar/panels opens the which-key menu
+  { "key": "space", "command": "whichkey.show", "when": "!editorTextFocus && !inputFocus && !terminalFocus && !explorerViewletFocus && !listFocus" }
+]

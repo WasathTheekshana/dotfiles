@@ -1,6 +1,9 @@
 # Homebrew
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
+# VS Code `code` command
+export PATH="$PATH:/Applications/Visual Studio Code.app/Contents/Resources/app/bin"
+
 # Go binaries (gopls, dlv, ...)
 export PATH="$HOME/go/bin:$PATH"
 

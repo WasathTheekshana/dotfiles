@@ -1,6 +1,7 @@
 return {
   {
     'nvim-mini/mini.nvim',
+    vscode = true, -- text objects & surround also work inside VS Code
     config = function()
       -- Examples:
       --  - va)  - [V]isually select [A]round [)]paren
