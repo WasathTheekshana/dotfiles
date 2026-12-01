@@ -110,6 +110,7 @@
   // ---------------------------------------------------------------------------
   // Extras (todo-comments, which-key, errors inline, git)
   // ---------------------------------------------------------------------------
+  "todo-tree.ripgrep.ripgrep": "/opt/homebrew/bin/rg", // Homebrew ripgrep (VS Code's bundled one isn't found)
   "todo-tree.general.tags": ["TODO", "FIXME", "FIX", "BUG", "HACK", "WARN", "PERF", "NOTE", "TEST"],
   "todo-tree.highlights.useColourScheme": true,
   "errorLens.enabledDiagnosticLevels": ["error", "warning"],
