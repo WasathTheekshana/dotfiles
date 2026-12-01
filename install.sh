@@ -35,7 +35,8 @@ if [ ! -d "/Applications/Visual Studio Code.app" ]; then
   info "Installing VS Code"
   brew install --cask visual-studio-code
 fi
-export PATH="$PATH:/Applications/Visual Studio Code.app/Contents/Resources/app/bin"
+# `code` command for every shell (same as VS Code's "Install 'code' command in PATH")
+ln -sf "/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code" /opt/homebrew/bin/code
 info "Installing Brewfile packages"
 brew bundle --file="$DOTFILES/Brewfile"
 
