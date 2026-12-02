@@ -15,7 +15,7 @@ Then open a new terminal window, and run `:Copilot auth` once inside Neovim.
 `install.sh` is safe to re-run. It:
 
 1. Installs Homebrew (if missing) and everything in `Brewfile`
-2. Installs global npm packages (`typescript@5`)
+2. Installs languages: Node.js + Go (Brewfile), Rust (rustup, with rust-analyzer, rustfmt, clippy), global npm packages (`typescript@5`)
 3. Symlinks the configs below (existing files are moved to `~/.dotfiles-backup/<date>/`)
 4. Installs TPM + tmux plugins
 5. Restores Neovim plugins at the exact versions in `nvim/lazy-lock.json`
@@ -28,6 +28,7 @@ Then open a new terminal window, and run `:Copilot auth` once inside Neovim.
 | `nvim/`                    | `~/.config/nvim`                                                 |
 | `tmux/tmux.conf`           | `~/.config/tmux/tmux.conf`                                       |
 | `zsh/.zshrc`               | `~/.zshrc`                                                       |
+| `zsh/.zshenv`              | `~/.zshenv` (loads Rust/cargo PATH for every shell)              |
 | `ohmyposh/theme.omp.json`  | `~/.config/ohmyposh/theme.omp.json`                              |
 | `ghostty/config.ghostty`   | `~/Library/Application Support/com.mitchellh.ghostty/config.ghostty` |
 | `vscode/settings.json`     | `~/Library/Application Support/Code/User/settings.json`          |

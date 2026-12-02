@@ -5,8 +5,9 @@ brew "tmux"
 brew "oh-my-posh"
 
 # Neovim dependencies
-brew "node"            # Copilot, typescript-tools, Mason npm tools
-brew "go"              # go.nvim, gopls, delve
+brew "node"            # Node.js + npm (Copilot, typescript-tools, Mason npm tools)
+brew "go"              # Go language (+ go.nvim, gopls, delve)
+# Rust is installed by install.sh with rustup (the official toolchain manager)
 brew "ripgrep"         # Telescope live grep
 brew "fd"              # Telescope file finder
 brew "tree-sitter-cli" # nvim-treesitter parser builds
@@ -27,6 +28,7 @@ vscode "catppuccin.catppuccin-vsc"
 vscode "catppuccin.catppuccin-vsc-icons"
 vscode "vspacecode.whichkey"
 vscode "golang.go"
+vscode "rust-lang.rust-analyzer"
 vscode "sumneko.lua"
 vscode "johnnymorganz.stylua"
 vscode "esbenp.prettier-vscode"

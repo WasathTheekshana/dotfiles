@@ -40,15 +40,27 @@ ln -sf "/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code" /o
 info "Installing Brewfile packages"
 brew bundle --file="$DOTFILES/Brewfile"
 
-# 3. Global npm packages (TypeScript 5: v7+ has no tsserver.js for typescript-tools)
+# 3. Languages
+# Node.js and Go come from the Brewfile. Global npm packages:
+# (TypeScript 5: v7+ has no tsserver.js for typescript-tools)
 info "Installing global npm packages"
 npm install -g typescript@5
+
+# Rust via rustup (official installer; PATH is set by zsh/.zshenv)
+if [ ! -x "$HOME/.cargo/bin/rustup" ]; then
+  info "Installing Rust (rustup)"
+  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path
+fi
+. "$HOME/.cargo/env"
+rustup default stable >/dev/null
+rustup component add rust-analyzer rustfmt clippy >/dev/null
 
 # 4. Symlinks
 info "Linking config files"
 link nvim                    "$HOME/.config/nvim"
 link tmux/tmux.conf          "$HOME/.config/tmux/tmux.conf"
 link zsh/.zshrc              "$HOME/.zshrc"
+link zsh/.zshenv             "$HOME/.zshenv"
 link ohmyposh/theme.omp.json "$HOME/.config/ohmyposh/theme.omp.json"
 link ghostty/config.ghostty  "$HOME/Library/Application Support/com.mitchellh.ghostty/config.ghostty"
 link vscode/settings.json    "$HOME/Library/Application Support/Code/User/settings.json"
